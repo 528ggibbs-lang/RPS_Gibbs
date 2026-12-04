@@ -37,6 +37,8 @@ function playRound(playerChoice) {
 
     if (playerChoice === computerChoice) {
         winner = "tie";
+        document.getElementById("roundResult").textContent = `${playerName} picked ${playerChoice}. Computer picked ${computerChoice}. It's a tie!`;
+
     } else if (
         (playerChoice === "Rock" && computerChoice === "Scissors") ||
         (playerChoice === "Paper" && computerChoice === "Rock") ||
@@ -45,10 +47,13 @@ function playRound(playerChoice) {
         winner = "player"
         playerWins = playerWins + 1
         document.getElementById("playerScore").textContent = playerWins;
+        document.getElementById("roundResult").textContent = `${playerName} picked ${playerChoice}. Computer picked ${computerChoice}. ${playerName} wins the round!`;
     } else {
         winner = "computer"
         computerWins = computerWins + 1
         document.getElementById("computerScore").textContent = computerWins;
+        document.getElementById("roundResult").textContent = `${playerName} picked ${playerChoice}. Computer picked ${computerChoice}. Computer wins the round!`;
+
     }
 
     console.log('Player wins: ' + playerWins)
