@@ -1,35 +1,56 @@
 //Get Username to use in site
-    let playerName = prompt("what is your name?");
+let playerName = prompt("what is your name?");
 
-    if (playerName === "" || playerName === null) {
-        playerName = "Hooligan";
-    }
-    document.getElementById("greeting").textContent = "Welcome, " +playerName + "!";
-    document.getElementById("playerLabel").textContent = playerName;
+if (playerName === "" || playerName === null) {
+    playerName = "Hooligan";
+}
+document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
+document.getElementById("playerLabel").textContent = playerName;
 
 //Set Scoring Variables
-    let playerWins = 0;
-    let computerWins = 0;
+let playerWins = 0;
+let computerWins = 0;
 
 //Function that plays the round
-    function playRound(playerChoice) {
-        console.log("Player picked: " + playerChoice);
+function playRound(playerChoice) {
+    console.log("Player picked: " + playerChoice);
 
-        //Get computer choice
-        let randomNumber = Math.floor(Math.random() * 3);
-        let computerChoice;
+    //Get computer choice
+    let randomNumber = Math.floor(Math.random() * 3);
+    let computerChoice;
 
-        if (randomNumber === 0) {
-            computerChoice = "rock";
-        } else if (randomNumber === 1) {
-            computerChoice = "paper";
-        } else {
-            computerChoice = "scissors";
-        }
-        console.log("Computer picked: " + computerChoice);
+    if (randomNumber === 0) {
+        computerChoice = "Rock";
+    } else if (randomNumber === 1) {
+        computerChoice = "Paper";
+    } else {
+        computerChoice = "Scissors";
+    }
+    console.log("Computer picked: " + computerChoice);
 
     //show choices as images on screen
-        document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
-        document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
+    document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
+    document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
+
+    //Determine winner
+    let winner;
+
+    if (playerChoice === computerChoice) {
+        winner = "tie";
+    } else if (
+        (playerChoice === "Rock" && computerChoice === "Scissors") ||
+        (playerChoice === "Paper" && computerChoice === "Rock") ||
+        (playerChoice === "Scissors" && computerChoice === "Paper")
+    ) {
+        winner = "player"
+        playerWins = playerWins + 1
+    } else {
+        winner = "computer"
+        computerWins = computerWins + 1
     }
+    
+    console.log('Player wins: ' + playerWins)
+    console.log('Computer wins: ' + computerWins)
+    console.log('Winner: ' + winner)
+}
 
