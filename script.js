@@ -44,11 +44,13 @@ function playRound(playerChoice) {
     ) {
         winner = "player"
         playerWins = playerWins + 1
+        document.getElementById("playerScore").textContent = playerWins;
     } else {
         winner = "computer"
         computerWins = computerWins + 1
+        document.getElementById("computerScore").textContent = computerWins;
     }
-    
+
     console.log('Player wins: ' + playerWins)
     console.log('Computer wins: ' + computerWins)
     console.log('Winner: ' + winner)
