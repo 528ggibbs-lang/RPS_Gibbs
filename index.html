@@ -1,88 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rock Paper Scissors</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Phantom Heist</title>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+  <main class="stage">
+    <h1 class="slant box" style="--x:515;--y:27;--w:244;--h:44">Phantom</h1>
+    <div class="slant box light red title" style="--x:760;--y:27;--w:174;--h:42">Heist</div>
+    <button class="slant box small" type="button" style="--x:576;--y:74;--w:104;--h:21">Best of 3</button>
+    <button class="slant box small" type="button" style="--x:681;--y:74;--w:100;--h:21">Best of 5</button>
+    <p id="greeting" class="box" style="--x:480;--y:108;--w:360;--h:24">Welcome!</p>
 
-  <nav class="navbar site-nav">
-    <div class="container">
-      <span class="navbar-brand">Rock Paper Scissors</span>
-      <span class="nav-tag">Best of 3</span>
-    </div>
-  </nav>
-
-  <header class="hero text-center">
-    <div class="container">
-      <h1 id="greeting">Welcome, Player!</h1>
-      <p class="lead">First to win 2 rounds takes the series.</p>
-    </div>
-  </header>
-
-  <main class="container my-4">
-
-    <section class="row justify-content-center text-center mb-4">
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">You</p>
-          <p class="score-number" id="playerScore">0</p>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">Computer</p>
-          <p class="score-number" id="computerScore">0</p>
-        </div>
-      </div>
+    <section class="slant box" style="--x:370;--y:161;--w:192;--h:96">
+      <span id="playerLabel" class="name">You</span>
+      <img class="avatar" src="images/playerIcon.svg" alt="Player icon">
+      <span class="score"><span class="pips">◇◇◇</span> <span id="playerScore">0</span></span>
+    </section>
+    <section class="slant box light" style="--x:652;--y:162;--w:188;--h:94">
+      <span class="name">Shadow</span>
+      <img class="avatar" src="images/computerIcon.svg" alt="Shadow icon">
+      <span class="score"><span class="pips">◇◇◇</span> <span id="computerScore">0</span></span>
     </section>
 
-    <section class="row align-items-center text-center g-3">
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5" id="playerLabel">Player</h2>
-          <img id="playerImg" src="images/mystery.svg" alt="Player choice">
-        </div>
-      </div>
-      <div class="col-12 col-md-2">
-        <p class="vs">VS</p>
-      </div>
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5">Computer</h2>
-          <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
-        </div>
-      </div>
+    <section class="slant box" style="--x:277;--y:283;--w:248;--h:129">
+      <span class="name">You</span>
+      <img id="playerImg" class="choice" src="images/mystery1.svg" alt="Your choice">
+    </section>
+    <div class="box vs" style="--x:540;--y:332;--w:70;--h:36">VS.</div>
+    <section class="slant box light" style="--x:624;--y:283;--w:244;--h:129">
+      <span class="name">Shadow</span>
+      <img id="computerImg" class="choice" src="images/mystery2.svg" alt="Shadow's choice">
     </section>
 
-    <p class="round-result text-center my-4" id="roundResult">Pick rock, paper or scissors to start.</p>
+    <p id="roundResult" class="box" style="--x:300;--y:424;--w:520;--h:40" aria-live="polite">Choose either Mask,
+      Calling Card, or Dagger to start</p>
 
-    <section class="row justify-content-center g-2 text-center" id="choiceButtons">
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="rockBtn" onclick="playRound('Rock')">Rock</button>
-      </div>
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="paperBtn" onclick="playRound('Paper')">Paper</button>
-      </div>
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="scissorsBtn" onclick="playRound('Scissors')">Scissors</button>
-      </div>
-    </section>
-
-    <section class="win-banner text-center d-none" id="winBanner">
-      <h2 id="winMessage">Series over!</h2>
-      <button class="btn btn-reset" id="resetBtn">Play Again</button>
-    </section>
-
+    <button class="slant box move" type="button" onclick="playRound('Rock')"
+      style="--x:362;--y:466;--w:116;--h:60"><img class="move-icon" src="images/rock.svg" alt="">Mask</button>
+    <button class="slant box move" type="button" onclick="playRound('Paper')"
+      style="--x:507;--y:466;--w:128;--h:60"><img class="move-icon" src="images/paper.svg" alt="">Calling Card</button>
+    <button class="slant box move" type="button" onclick="playRound('Scissors')"
+      style="--x:656;--y:466;--w:128;--h:60"><img class="move-icon" src="images/scissors.svg" alt="">Dagger</button>
   </main>
-
-  <footer class="site-footer text-center">
-    <p>Monthly Website #3</p>
-  </footer>
-
   <script src="script.js"></script>
 </body>
+
 </html>

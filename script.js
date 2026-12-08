@@ -24,7 +24,7 @@ function playRound(playerChoice) {
     } else if (randomNumber === 1) {
         computerChoice = "Paper";
     } else {
-        computerChoice = "Scissors";
+        computerChoice = "Scissors2";
     }
     console.log("Computer picked: " + computerChoice);
 

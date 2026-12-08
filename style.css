@@ -8,114 +8,157 @@
   --lose-color: #b3261e;
 }
 
+html,
 body {
-  background-color: var(--page-bg);
-  color: var(--text-color);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.site-nav {
-  background-color: var(--main-color);
-}
-
-.site-nav .navbar-brand {
-  color: #ffffff;
-  font-weight: bold;
-}
-
-.nav-tag {
-  background-color: var(--accent-color);
-  color: var(--text-color);
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 0.85rem;
-  font-weight: bold;
-}
-
-.hero {
-  background-color: var(--card-bg);
-  padding: 40px 0 28px;
-  border-bottom: 4px solid var(--accent-color);
-}
-
-.score-box {
-  background-color: var(--card-bg);
-  border-radius: 12px;
-  padding: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.score-label {
   margin: 0;
+  min-height: 100%;
+}
+
+html {
+  height: 100%;
+  background: #000 url("images/Computer\ Background.png") center / cover no-repeat fixed;
+}
+
+body {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  font-family: "League Spartan", Arial, sans-serif;
+  font-weight: 800;
   text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 1px;
 }
 
-.score-number {
+/* --u is one wireframe pixel, so everything scales with the window */
+.stage {
+  --u: min(100vw / 1146, 100vh / 644);
+  position: relative;
+  width: calc(1146 * var(--u));
+  height: calc(644 * var(--u));
+}
+
+.box {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  box-sizing: border-box;
   margin: 0;
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: var(--main-color);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: calc(15 * var(--u));
 }
 
-.choice-card {
-  background-color: var(--card-bg);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+.slant {
+  isolation: isolate;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-family: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
 }
 
-.choice-card img {
-  width: 100%;
-  max-width: 180px;
+.slant::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000;
+  border: calc(2 * var(--u)) solid #fff;
+  transform: skewX(-20deg);
+}
+
+.light {
+  color: #000;
+}
+
+.light::before {
+  background: #fff;
+}
+
+h1.box,
+.title {
+  font-size: calc(30 * var(--u));
+  font-weight: 900;
+}
+
+.red,
+.vs {
+  color: #e00000;
 }
 
 .vs {
-  font-size: 2rem;
-  font-weight: bold;
-  color: var(--accent-color);
-  margin: 0;
+  font-size: calc(32 * var(--u));
 }
 
-.round-result {
-  font-size: 1.3rem;
-  font-weight: bold;
-  min-height: 2rem;
+.small {
+  font-size: calc(11 * var(--u));
 }
 
-.btn-choice {
-  background-color: var(--main-color);
-  color: #ffffff;
-  font-weight: bold;
-  padding: 12px;
-  border-radius: 10px;
+.name {
+  position: absolute;
+  top: calc(8 * var(--u));
+  left: calc(12 * var(--u));
+  max-width: 55%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.btn-choice:hover {
-  background-color: var(--text-color);
-  color: #ffffff;
+.score {
+  position: absolute;
+  bottom: calc(8 * var(--u));
+  left: calc(8 * var(--u));
+  font-size: calc(20 * var(--u));
 }
 
-.win-banner {
-  background-color: var(--card-bg);
-  border: 4px solid var(--accent-color);
-  border-radius: 16px;
-  padding: 28px;
-  margin-top: 24px;
+.icon {
+  display: grid;
+  place-items: center;
+  width: calc(34 * var(--u));
+  height: calc(30 * var(--u));
+  border: 1px dashed #e00000;
+  font-size: calc(9 * var(--u));
 }
 
-.btn-reset {
-  background-color: var(--accent-color);
-  color: var(--text-color);
-  font-weight: bold;
-  padding: 10px 28px;
-  border-radius: 10px;
-  margin-top: 12px;
+.avatar {
+  position: absolute;
+  right: calc(18 * var(--u));
+  top: calc(18 * var(--u));
+  width: calc(60 * var(--u));
+  height: calc(60 * var(--u));
+  object-fit: contain;
 }
 
-.site-footer {
-  padding: 24px 0;
-  font-size: 0.85rem;
-  color: #5b6478;
+.choice {
+  width: calc(90 * var(--u));
+  height: calc(90 * var(--u));
+}
+
+.move {
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  font-size: calc(12 * var(--u));
+  cursor: pointer;
+}
+
+.move:hover::before,
+.move:focus-visible::before {
+  background: #a60000;
+}
+
+.move-icon {
+  width: calc(40 * var(--u));
+  height: calc(34 * var(--u));
+  object-fit: contain;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
 }
