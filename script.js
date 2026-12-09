@@ -20,11 +20,11 @@ function playRound(playerChoice) {
     let computerChoice;
 
     if (randomNumber === 0) {
-        computerChoice = "Rock";
+        computerChoice = "Mask";
     } else if (randomNumber === 1) {
-        computerChoice = "Paper";
+        computerChoice = "Calling card";
     } else {
-        computerChoice = "Scissors2";
+        computerChoice = "Dagger2";
     }
     console.log("Computer picked: " + computerChoice);
 
@@ -40,9 +40,9 @@ function playRound(playerChoice) {
         document.getElementById("roundResult").textContent = `${playerName} picked ${playerChoice}. Computer picked ${computerChoice}. It's a tie!`;
 
     } else if (
-        (playerChoice === "Rock" && computerChoice === "Scissors") ||
-        (playerChoice === "Paper" && computerChoice === "Rock") ||
-        (playerChoice === "Scissors" && computerChoice === "Paper")
+        (playerChoice === "Mask" && computerChoice === "Dagger2") ||
+        (playerChoice === "Calling card" && computerChoice === "Mask") ||
+        (playerChoice === "Dagger" && computerChoice === "Calling card")
     ) {
         winner = "player"
         playerWins = playerWins + 1

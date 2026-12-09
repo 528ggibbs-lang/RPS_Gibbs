@@ -104,7 +104,7 @@ h1.box,
 .name {
   position: absolute;
   top: calc(8 * var(--u));
-  left: calc(12 * var(--u));
+  left: calc(25 * var(--u));
   max-width: 55%;
   overflow: hidden;
   white-space: nowrap;
