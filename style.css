@@ -6,6 +6,14 @@
   --text-color: #1b1f2a;
   --win-color: #1e8a4c;
   --lose-color: #b3261e;
+  --font-earwig: "Earwig-Factory", sans-serif;
+}
+
+@font-face {
+  font-family: "Earwig-Factory";
+  src: url("Fonts/earwig\ factory\ rg.otf");
+  font-weight: 900;
+  font-style: normal;
 }
 
 html,
@@ -16,7 +24,7 @@ body {
 
 html {
   height: 100%;
-  background: #000 url("images/Computer\ Background.png") center / cover no-repeat fixed;
+  background: #000 url("images/Computer\ Background.png") top center / cover no-repeat fixed;
 }
 
 body {
@@ -26,7 +34,7 @@ body {
   overflow: hidden;
   color: #fff;
   font-family: "League Spartan", Arial, sans-serif;
-  font-weight: 800;
+  font-weight: 900;
   text-transform: uppercase;
 }
 
@@ -51,7 +59,8 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: calc(15 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-family: var(--font-earwig);
 }
 
 .slant {
@@ -86,6 +95,7 @@ h1.box,
 .title {
   font-size: calc(30 * var(--u));
   font-weight: 900;
+  font-family: var(--font-earwig);
 }
 
 .red,

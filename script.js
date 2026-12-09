@@ -32,6 +32,11 @@ function playRound(playerChoice) {
     document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
     document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
 
+    //switches display from "dagger2" to "dagger"
+    if (computerChoice === "Dagger2") {
+            computerChoice = "Dagger"
+            console.log('Swap Successful!')
+        }
     //Determine winner
     let winner;
 
@@ -46,6 +51,7 @@ function playRound(playerChoice) {
     ) {
         winner = "player"
         playerWins = playerWins + 1
+
         document.getElementById("playerScore").textContent = playerWins;
         document.getElementById("roundResult").textContent = `${playerName} picked ${playerChoice}. Computer picked ${computerChoice}. ${playerName} wins the round!`;
     } else {
