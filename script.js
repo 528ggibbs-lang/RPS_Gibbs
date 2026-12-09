@@ -20,11 +20,11 @@ function playRound(playerChoice) {
     let computerChoice;
 
     if (randomNumber === 0) {
-        computerChoice = "Mask";
+        computerChoice = "mask";
     } else if (randomNumber === 1) {
-        computerChoice = "Calling card";
+        computerChoice = "calling card";
     } else {
-        computerChoice = "Dagger2";
+        computerChoice = "dagger2";
     }
     console.log("Computer picked: " + computerChoice);
 
@@ -33,8 +33,8 @@ function playRound(playerChoice) {
     document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
 
     //switches display from "dagger2" to "dagger"
-    if (computerChoice === "Dagger2") {
-            computerChoice = "Dagger"
+    if (computerChoice === "dagger2") {
+            computerChoice = "dagger"
             console.log('Swap Successful!')
         }
     //Determine winner
@@ -45,9 +45,9 @@ function playRound(playerChoice) {
         document.getElementById("roundResult").textContent = `${playerName} picked ${playerChoice}. Computer picked ${computerChoice}. It's a tie!`;
 
     } else if (
-        (playerChoice === "Mask" && computerChoice === "Dagger2") ||
-        (playerChoice === "Calling card" && computerChoice === "Mask") ||
-        (playerChoice === "Dagger" && computerChoice === "Calling card")
+        (playerChoice === "mask" && computerChoice === "dagger2") ||
+        (playerChoice === "calling card" && computerChoice === "mask") ||
+        (playerChoice === "dagger" && computerChoice === "calling card")
     ) {
         winner = "player"
         playerWins = playerWins + 1
