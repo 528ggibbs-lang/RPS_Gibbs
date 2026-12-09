@@ -45,7 +45,7 @@ function playRound(playerChoice) {
         document.getElementById("roundResult").textContent = `${playerName} picked ${playerChoice}. Computer picked ${computerChoice}. It's a tie!`;
 
     } else if (
-        (playerChoice === "mask" && computerChoice === "dagger2") ||
+        (playerChoice === "mask" && computerChoice === "dagger") ||
         (playerChoice === "calling card" && computerChoice === "mask") ||
         (playerChoice === "dagger" && computerChoice === "calling card")
     ) {
