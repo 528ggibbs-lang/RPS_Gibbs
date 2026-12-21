@@ -42,16 +42,19 @@
       <span class="name">Shadow</span>
       <img id="computerImg" class="choice" src="images/mystery2.svg" alt="Shadow's choice">
     </section>
-
+    <!-- round results -->
     <p id="roundResult" class="box" style="--x:300;--y:424;--w:520;--h:40" aria-live="polite">Choose either Mask,
       Calling Card, or Dagger to start</p>
-
+    <!-- move buttons -->
     <button class="slant box move" type="button" onclick="playRound('mask')"
       style="--x:362;--y:466;--w:116;--h:60"><img class="move-icon" src="images/mask.svg" alt="">Mask</button>
     <button class="slant box move" type="button" onclick="playRound('calling card')"
       style="--x:507;--y:466;--w:128;--h:60"><img class="move-icon" src="images/calling card.svg" alt="">Calling Card</button>
     <button class="slant box move" type="button" onclick="playRound('dagger')"
       style="--x:656;--y:466;--w:128;--h:60"><img class="move-icon" src="images/dagger.svg" alt="">Dagger</button>
+    <!-- play again button -->
+    <button class="slant box move" type="button" onclick="startMatch(winsNeeded)"
+      style="--x:507;--y:550;--w:128;--h:60">Play Again?</button>
   </main>
   <script src="script.js"></script>
 </body>
