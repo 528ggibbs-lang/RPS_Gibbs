@@ -6,55 +6,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phantom Heist</title>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <main class="stage">
-    <h1 class="slant box" style="--x:515;--y:27;--w:244;--h:44">Phantom</h1>
-    <div class="slant box light red title" style="--x:760;--y:27;--w:174;--h:42">Heist</div>
-    <!-- best of 3 button -->
-    <button class="slant box small" type="button" style="--x:576;--y:74;--w:104;--h:21">Best of 3</button>
-    <!-- best of 5 button -->
-    <button class="slant box small" type="button" style="--x:681;--y:74;--w:100;--h:21">Best of 5</button>
-    <p id="greeting" class="box" style="--x:480;--y:108;--w:360;--h:24">Welcome!</p>
-    <!-- player score box -->
-    <section class="slant box" style="--x:370;--y:161;--w:192;--h:96">
-      <span id="playerLabel" class="name">You</span>
-      <img class="avatar" src="images/playerIcon.svg" alt="Player icon">
-      <span class="score"><span  id="pPips" class="pips">◇◇◇</span> <span id="playerScore">0</span></span>
-    </section>
-    <!-- computer score box -->
-    <section class="slant box light" style="--x:652;--y:162;--w:188;--h:94">
-      <span class="name">Shadow</span>
-      <img class="avatar" src="images/computerIcon.svg" alt="Shadow icon">
-      <span class="score"><span  id="cPips" class="pips">◇◇◇</span> <span id="computerScore">0</span></span>
-    </section>
-    <!-- player choice box -->
-    <section class="slant box" style="--x:277;--y:283;--w:248;--h:129">
-      <span class="name">You</span>
-      <img id="playerImg" class="choice" src="images/mystery1.svg" alt="Your choice">
-    </section>
-    <!-- vs -->
-    <div class="box vs" style="--x:540;--y:332;--w:70;--h:36">VS.</div>
-    <!-- computer choice box -->
-    <section class="slant box light" style="--x:624;--y:283;--w:244;--h:129">
-      <span class="name">Shadow</span>
-      <img id="computerImg" class="choice" src="images/mystery2.svg" alt="Shadow's choice">
-    </section>
-    <!-- round results -->
-    <p id="roundResult" class="box" style="--x:300;--y:424;--w:520;--h:40" aria-live="polite">Choose either Mask,
-      Calling Card, or Dagger to start</p>
-    <!-- move buttons -->
-    <button class="slant box move" type="button" onclick="playRound('mask')"
-      style="--x:362;--y:466;--w:116;--h:60"><img class="move-icon" src="images/mask.svg" alt="">Mask</button>
-    <button class="slant box move" type="button" onclick="playRound('calling card')"
-      style="--x:507;--y:466;--w:128;--h:60"><img class="move-icon" src="images/calling card.svg" alt="">Calling Card</button>
-    <button class="slant box move" type="button" onclick="playRound('dagger')"
-      style="--x:656;--y:466;--w:128;--h:60"><img class="move-icon" src="images/dagger.svg" alt="">Dagger</button>
-    <!-- play again button -->
-    <button class="slant box move" type="button" onclick="startMatch(winsNeeded)"
-      style="--x:507;--y:550;--w:128;--h:60">Play Again?</button>
+    <div class="container-fluid game">
+
+      <!-- title -->
+      <div class="row" style="--mt:27">
+        <div class="col-auto" style="--ml:515">
+          <h1 class="slant box fixed" style="--w:244;--h:44">Phantom</h1>
+        </div>
+        <div class="col-auto" style="--ml:1">
+          <div class="slant box fixed light red title" style="--w:174;--h:42">Heist</div>
+        </div>
+      </div>
+
+      <!-- best of buttons -->
+      <div class="row" style="--mt:3">
+        <div class="col-auto" style="--ml:576">
+          <button class="slant box fixed small" type="button" style="--w:104;--h:21">Best of 3</button>
+        </div>
+        <div class="col-auto" style="--ml:1">
+          <button class="slant box fixed small" type="button" style="--w:100;--h:21">Best of 5</button>
+        </div>
+      </div>
+
+      <!-- greeting -->
+      <div class="row" style="--mt:13">
+        <div class="col-auto" style="--ml:480">
+          <p id="greeting" class="box fixed" style="--w:360;--h:24">Welcome!</p>
+        </div>
+      </div>
+
+      <!-- score boxes -->
+      <div class="row" style="--mt:29">
+        <div class="col-auto" style="--ml:370">
+          <section class="slant box fixed" style="--w:192;--h:96">
+            <span id="playerLabel" class="name">You</span>
+            <img class="avatar" src="images/playerIcon.svg" alt="Player icon">
+            <span class="score"><span id="pPips" class="pips">◇◇◇</span> <span id="playerScore">0</span></span>
+          </section>
+        </div>
+        <div class="col-auto" style="--ml:90;--dy:1">
+          <section class="slant box fixed light" style="--w:188;--h:94">
+            <span class="name">Shadow</span>
+            <img class="avatar" src="images/computerIcon.svg" alt="Shadow icon">
+            <span class="score"><span id="cPips" class="pips">◇◇◇</span> <span id="computerScore">0</span></span>
+          </section>
+        </div>
+      </div>
+
+      <!-- choices -->
+      <div class="row" style="--mt:26">
+        <div class="col-auto" style="--ml:277">
+          <section class="slant box fixed" style="--w:248;--h:129">
+            <span class="name">You</span>
+            <img id="playerImg" class="choice" src="images/mystery1.svg" alt="Your choice">
+          </section>
+        </div>
+        <div class="col-auto" style="--ml:15;--dy:49">
+          <div class="box fixed vs" style="--w:70;--h:36">VS.</div>
+        </div>
+        <div class="col-auto" style="--ml:14">
+          <section class="slant box fixed light" style="--w:244;--h:129">
+            <span class="name">Shadow</span>
+            <img id="computerImg" class="choice" src="images/mystery2.svg" alt="Shadow's choice">
+          </section>
+        </div>
+      </div>
+
+      <!-- round result -->
+      <div class="row" style="--mt:12">
+        <div class="col-auto" style="--ml:300">
+          <p id="roundResult" class="box fixed" style="--w:520;--h:40" aria-live="polite">Choose either Mask, Calling
+            Card, or Dagger to start</p>
+        </div>
+      </div>
+
+      <!-- move buttons -->
+      <div class="row" style="--mt:2">
+        <div class="col-auto" style="--ml:362">
+          <button class="slant box fixed move" type="button" onclick="playRound('mask')" style="--w:116;--h:60"><img
+              class="move-icon" src="images/mask.svg" alt="">Mask</button>
+        </div>
+        <div class="col-auto" style="--ml:29">
+          <button class="slant box fixed move" type="button" onclick="playRound('calling card')"
+            style="--w:128;--h:60"><img class="move-icon" src="images/calling card.svg" alt="">Calling Card</button>
+        </div>
+        <div class="col-auto" style="--ml:21">
+          <button class="slant box fixed move" type="button" onclick="playRound('dagger')" style="--w:128;--h:60"><img
+              class="move-icon" src="images/dagger.svg" alt="">Dagger</button>
+        </div>
+      </div>
+
+      <!-- play again -->
+      <div class="row" style="--mt:24">
+        <div class="col-auto" style="--ml:507">
+          <button class="slant box fixed move" type="button" onclick="startMatch(winsNeeded)"
+            style="--w:128;--h:60">Play Again?</button>
+        </div>
+      </div>
+
+    </div>
   </main>
   <script src="script.js"></script>
 </body>

@@ -42,16 +42,30 @@ body {
 /* --u is one wireframe pixel, so everything scales with the window */
 .stage {
   --u: min(100vw / 1146, 100vh / 644);
-  position: relative;
   width: calc(1146 * var(--u));
   height: calc(644 * var(--u));
 }
 
+.stage .game {
+  --bs-gutter-x: 0;
+  width: 100%;
+}
+
+.stage .row {
+  --bs-gutter-x: 0;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  margin-top: calc(var(--mt, 0) * var(--u));
+}
+
+.stage .row>div {
+  margin-top: calc(var(--dy, 0) * var(--u));
+  margin-left: calc(var(--ml, 0) * var(--u));
+}
+
 .box {
-  position: absolute;
-  left: calc(var(--x) * var(--u));
-  top: calc(var(--y) * var(--u));
-  width: calc(var(--w) * var(--u));
+  position: relative;
+  width: 100%;
   height: calc(var(--h) * var(--u));
   box-sizing: border-box;
   margin: 0;
@@ -62,6 +76,11 @@ body {
   text-align: center;
   font-size: calc(18 * var(--u));
   font-family: var(--font-earwig);
+}
+
+/* BOOTSTRAP: for col-auto items that need a set width */
+.box.fixed {
+  width: calc(var(--w) * var(--u));
 }
 
 .slant {
