@@ -24,7 +24,7 @@ body {
 
 html {
   height: 100%;
-                                                                        /*if i decide i dont like the emulator esque margins, change contian to cover  */
+  /*if i decide i dont like the emulator esque margins, change contain to cover  */
   background: #000 url("images/Computer\ Background5.gif") top center / contain no-repeat fixed;
 }
 

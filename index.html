@@ -13,26 +13,31 @@
   <main class="stage">
     <h1 class="slant box" style="--x:515;--y:27;--w:244;--h:44">Phantom</h1>
     <div class="slant box light red title" style="--x:760;--y:27;--w:174;--h:42">Heist</div>
+    <!-- best of 3 button -->
     <button class="slant box small" type="button" style="--x:576;--y:74;--w:104;--h:21">Best of 3</button>
+    <!-- best of 5 button -->
     <button class="slant box small" type="button" style="--x:681;--y:74;--w:100;--h:21">Best of 5</button>
     <p id="greeting" class="box" style="--x:480;--y:108;--w:360;--h:24">Welcome!</p>
-
+    <!-- player score box -->
     <section class="slant box" style="--x:370;--y:161;--w:192;--h:96">
       <span id="playerLabel" class="name">You</span>
       <img class="avatar" src="images/playerIcon.svg" alt="Player icon">
-      <span class="score"><span class="pips">◇◇◇</span> <span id="playerScore">0</span></span>
+      <span class="score"><span  id="pPips" class="pips">◇◇◇</span> <span id="playerScore">0</span></span>
     </section>
+    <!-- computer score box -->
     <section class="slant box light" style="--x:652;--y:162;--w:188;--h:94">
       <span class="name">Shadow</span>
       <img class="avatar" src="images/computerIcon.svg" alt="Shadow icon">
-      <span class="score"><span class="pips">◇◇◇</span> <span id="computerScore">0</span></span>
+      <span class="score"><span  id="cPips" class="pips">◇◇◇</span> <span id="computerScore">0</span></span>
     </section>
-
+    <!-- player choice box -->
     <section class="slant box" style="--x:277;--y:283;--w:248;--h:129">
       <span class="name">You</span>
       <img id="playerImg" class="choice" src="images/mystery1.svg" alt="Your choice">
     </section>
+    <!-- vs -->
     <div class="box vs" style="--x:540;--y:332;--w:70;--h:36">VS.</div>
+    <!-- computer choice box -->
     <section class="slant box light" style="--x:624;--y:283;--w:244;--h:129">
       <span class="name">Shadow</span>
       <img id="computerImg" class="choice" src="images/mystery2.svg" alt="Shadow's choice">

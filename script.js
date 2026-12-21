@@ -34,9 +34,9 @@ function playRound(playerChoice) {
 
     //switches display from "dagger2" to "dagger"
     if (computerChoice === "dagger2") {
-            computerChoice = "dagger"
-            console.log('Swap Successful!')
-        }
+        computerChoice = "dagger"
+        console.log('Swap Successful!')
+    }
     //Determine winner
     let winner;
 
@@ -62,6 +62,24 @@ function playRound(playerChoice) {
 
     }
 
+    //fills in one pip for each win
+    function updatePips() {
+        const totalPips = 3;
+        const playerFilled = Math.min(playerWins, totalPips);
+        const computerFilled = Math.min(computerWins, totalPips);
+
+        document.getElementById("pPips").textContent =
+            "◆".repeat(playerFilled) + "◇".repeat(totalPips - playerFilled);
+        document.getElementById("cPips").textContent =
+            "◆".repeat(computerFilled) + "◇".repeat(totalPips - computerFilled);
+    }
+
+    //runs the round and then updates the pips
+    const originalPlayRound = playRound;
+    playRound = function (playerChoice) {
+        originalPlayRound(playerChoice);
+        updatePips();
+    };
     console.log('Player wins: ' + playerWins)
     console.log('Computer wins: ' + computerWins)
     console.log('Winner: ' + winner)
