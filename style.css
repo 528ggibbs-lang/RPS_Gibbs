@@ -160,8 +160,14 @@ h1.box,
 }
 
 .move:hover::before,
-.move:focus-visible::before {
+.move:focus-visible::before,
+.small:hover::before,
+.small:focus-visible::before {
   background: #a60000;
+}
+
+.small {
+  cursor: pointer;
 }
 
 .move-icon {
