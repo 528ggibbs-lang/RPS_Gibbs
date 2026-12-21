@@ -111,3 +111,7 @@ matchButtons[0].addEventListener("click", () => startMatch(2)); //Best of 3
 matchButtons[1].addEventListener("click", () => startMatch(3)); //Best of 5
 
 updatePips();
+//transitions
+
+//see if i can reformat the fade reset script from the eight ball project to work here
+//make some kind of transition for the player/computer choice that way its not such a sharp pop up
