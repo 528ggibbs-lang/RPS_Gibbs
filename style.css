@@ -198,3 +198,19 @@ h1.box,
 button:focus-visible {
   outline: 2px solid #fff;
 }
+/* pop up test */
+[popover] {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 160px;
+  }
+
+  /* Menu links */
+  [popover] .info {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: #333;
+  }

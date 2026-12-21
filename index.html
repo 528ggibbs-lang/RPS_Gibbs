@@ -102,11 +102,21 @@
         </div>
       </div>
 
-      <!-- play again -->
+      <!-- bottom row -->
       <div class="row" style="--mt:24">
-        <div class="col-auto" style="--ml:507">
+        <!-- play again -->
+        <div class="col-auto" style="--ml:362">
           <button class="slant box fixed move" type="button" onclick="startMatch(winsNeeded)"
             style="--w:128;--h:60">Play Again?</button>
+        </div>
+        <!-- info -->
+        <div class="col-auto" style="--ml:156">
+          <button class="slant box fixed move" id="info" popovertarget="info-menu" type="button"
+            style="--w:128;--h:60">Info</button>
+          <div id="info-menu" popover>
+            <!-- add win logic table -->
+            <p>ouuuuuuh logic tableeeee ouuuuu</p>
+          </div>
         </div>
       </div>
 
