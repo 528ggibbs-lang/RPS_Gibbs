@@ -61,27 +61,53 @@ function playRound(playerChoice) {
         document.getElementById("roundResult").textContent = `${playerName} picked ${playerChoice}. Computer picked ${computerChoice}. Computer wins the round!`;
 
     }
+}
+//fills in one pip for each win
+let winsNeeded = 2;
 
-    //fills in one pip for each win
-    function updatePips() {
-        const totalPips = 3;
-        const playerFilled = Math.min(playerWins, totalPips);
-        const computerFilled = Math.min(computerWins, totalPips);
+//Show one pip for amount of wins win needed
+function updatePips() {
+    document.getElementById("pPips").textContent =
+        "◆".repeat(playerWins) + "◇".repeat(winsNeeded - playerWins);
+    document.getElementById("cPips").textContent =
+        "◆".repeat(computerWins) + "◇".repeat(winsNeeded - computerWins);
+}
 
-        document.getElementById("pPips").textContent =
-            "◆".repeat(playerFilled) + "◇".repeat(totalPips - playerFilled);
-        document.getElementById("cPips").textContent =
-            "◆".repeat(computerFilled) + "◇".repeat(totalPips - computerFilled);
+//fresh start logic for starting a new match
+function startMatch(needed) {
+    winsNeeded = needed;
+    playerWins = 0;
+    computerWins = 0;
+
+    document.getElementById("playerScore").textContent = 0;
+    document.getElementById("computerScore").textContent = 0;
+    document.getElementById("playerImg").src = "images/mystery1.svg";
+    document.getElementById("computerImg").src = "images/mystery2.svg";
+    document.getElementById("roundResult").textContent =
+        `Best of ${needed * 2 - 1}! Choose Mask, Calling Card, or Dagger`;
+    updatePips();
+}
+
+//Run the original playRound, unless the match is over
+const originalPlayRound = playRound;
+playRound = function (playerChoice) {
+    if (playerWins === winsNeeded || computerWins === winsNeeded) {
+        return;
     }
 
-    //runs the round and then updates the pips
-    const originalPlayRound = playRound;
-    playRound = function (playerChoice) {
-        originalPlayRound(playerChoice);
-        updatePips();
-    };
-    console.log('Player wins: ' + playerWins)
-    console.log('Computer wins: ' + computerWins)
-    console.log('Winner: ' + winner)
-}
-    //comment for gabe, add best of 3/5 logic
+    originalPlayRound(playerChoice);
+    updatePips();
+
+    if (playerWins === winsNeeded) {
+        document.getElementById("roundResult").textContent = `${playerName} wins the match!`;
+    } else if (computerWins === winsNeeded) {
+        document.getElementById("roundResult").textContent = "Shadow wins the match!";
+    }
+};
+
+//Make the buttons start a new match
+const matchButtons = document.querySelectorAll(".small");
+matchButtons[0].addEventListener("click", () => startMatch(2)); //Best of 3
+matchButtons[1].addEventListener("click", () => startMatch(3)); //Best of 5
+
+updatePips();
