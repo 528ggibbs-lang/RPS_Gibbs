@@ -114,7 +114,18 @@ updatePips();
 
 
 //transitions
+let matchWasOver = false;
+
 function fadeReset() {
+    const matchIsOver = playerWins === winsNeeded || computerWins === winsNeeded;
+
+    //skips the fade once someone wins
+    if (matchIsOver && matchWasOver) {
+        return;
+    }
+
+    matchWasOver = matchIsOver; //runs for the next click
+
     const elements = document.querySelectorAll('.choice, #roundResult')
 
     elements.forEach(element => {

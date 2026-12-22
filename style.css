@@ -251,3 +251,22 @@ button:focus-visible {
 .fade-in {
   animation: fadeIn 0.7s ease-in-out;
 }
+
+[popover] {
+  opacity: 0;
+  transition:
+    opacity 0.7s ease-in-out,
+    display 0.7s allow-discrete,
+    overlay 0.7s allow-discrete;
+}
+
+[popover]:popover-open {
+  opacity: 1;
+}
+
+/* where the fade starts */
+@starting-style {
+  [popover]:popover-open {
+    opacity: 0;
+  }
+}
