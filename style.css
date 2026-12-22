@@ -198,19 +198,42 @@ h1.box,
 button:focus-visible {
   outline: 2px solid #fff;
 }
+
 /* pop up test */
 [popover] {
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 8px 0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    min-width: 160px;
-  }
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 160px;
+  background-image: url("images/metanav2.webp");
+  background-position: center;
+  background-size: cover;
+}
 
-  /* Menu links */
-  [popover] .info {
-    display: block;
-    padding: 10px 16px;
-    text-decoration: none;
-    color: #333;
-  }
+/* Menu links */
+[popover] .info {
+  display: block;
+  padding: 10px 16px;
+  text-decoration: none;
+  color: #333;
+}
+
+[popover]::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* Stretches across top, right, bottom, and left */
+  
+  /* Your provided styles */
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2.9px);
+  -webkit-backdrop-filter: blur(2.9px);
+}
+[popover] .table-responsive {
+  position: relative;
+  z-index: 1;
+  color: black;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
