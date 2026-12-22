@@ -111,7 +111,17 @@ matchButtons[0].addEventListener("click", () => startMatch(2)); //Best of 3
 matchButtons[1].addEventListener("click", () => startMatch(3)); //Best of 5
 
 updatePips();
-//transitions
 
-//see if i can reformat the fade reset script from the eight ball project to work here
-//make some kind of transition for the player/computer choice that way its not such a sharp pop up
+
+//transitions
+function fadeReset() {
+    const elements = document.querySelectorAll('.choice, #roundResult')
+
+    elements.forEach(element => {
+        element.classList.remove('fade-in')
+
+        void element.offsetWidth
+
+        element.classList.add('fade-in')
+    });
+}

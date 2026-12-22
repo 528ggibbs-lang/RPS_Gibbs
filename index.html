@@ -89,16 +89,16 @@
       <!-- move buttons -->
       <div class="row" style="--mt:2">
         <div class="col-auto" style="--ml:362">
-          <button class="slant box fixed move" type="button" onclick="playRound('mask')" style="--w:116;--h:60"><img
-              class="move-icon" src="images/mask.svg" alt="">Mask</button>
+          <button class="slant box fixed move" type="button" onclick="playRound('mask'), fadeReset()"
+            style="--w:116;--h:60"><img class="move-icon" src="images/mask.svg" alt="">Mask</button>
         </div>
         <div class="col-auto" style="--ml:29">
-          <button class="slant box fixed move" type="button" onclick="playRound('calling card')"
+          <button class="slant box fixed move" type="button" onclick="playRound('calling card'), fadeReset()"
             style="--w:128;--h:60"><img class="move-icon" src="images/calling card.svg" alt="">Calling Card</button>
         </div>
         <div class="col-auto" style="--ml:21">
-          <button class="slant box fixed move" type="button" onclick="playRound('dagger')" style="--w:128;--h:60"><img
-              class="move-icon" src="images/dagger.svg" alt="">Dagger</button>
+          <button class="slant box fixed move" type="button" onclick="playRound('dagger'), fadeReset()"
+            style="--w:128;--h:60"><img class="move-icon" src="images/dagger.svg" alt="">Dagger</button>
         </div>
       </div>
 
@@ -106,7 +106,7 @@
       <div class="row" style="--mt:24">
         <!-- play again -->
         <div class="col-auto" style="--ml:362">
-          <button class="slant box fixed move" type="button" onclick="startMatch(winsNeeded)"
+          <button class="slant box fixed move" type="button" onclick="startMatch(winsNeeded), fadeReset()"
             style="--w:128;--h:60">Play Again?</button>
         </div>
         <!-- info -->
