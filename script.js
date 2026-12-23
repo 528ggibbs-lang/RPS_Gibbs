@@ -71,6 +71,11 @@ function updatePips() {
         "◆".repeat(playerWins) + "◇".repeat(winsNeeded - playerWins);
     document.getElementById("cPips").textContent =
         "◆".repeat(computerWins) + "◇".repeat(winsNeeded - computerWins);
+    // hides choices
+    const over = playerWins === winsNeeded || computerWins === winsNeeded;
+    document.querySelectorAll('[onclick^="playRound"]').forEach(button => {
+        button.classList.toggle("d-none", over);
+    });
 }
 
 //fresh start logic for starting a new match
