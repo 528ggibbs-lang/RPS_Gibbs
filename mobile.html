@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momento Mori</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mobile.css">
+    <script>
+        //send wide screens back to the computer version
+        if (window.matchMedia("(min-width: 854px)").matches) {
+            location.replace("index.html");
+        }
+    </script>
+</head>
+
+<body>
+    <main class="phone">
+
+        <header class="banner">
+            <h1 aria-label="Momento Mori">
+                <svg viewBox="0 0 393 109" aria-hidden="true">
+                    <text x="2" y="43" textLength="319" lengthAdjust="spacingAndGlyphs">MOMENTO</text>
+                    <text x="3" y="96" textLength="168" lengthAdjust="spacingAndGlyphs">MORI</text>
+                </svg>
+            </h1>
+            <p class="welcome"><span>Welcome</span><span id="greetingName">Player</span></p>
+        </header>
+
+        <!-- health waves: each one drains when the other side wins a round -->
+        <section class="fighter player">
+            <h2 id="playerLabel">Player</h2>
+            <svg class="wave" id="playerWave" viewBox="0 0 215 30" preserveAspectRatio="none" role="meter"
+                aria-label="Your health" aria-valuemin="0" aria-valuemax="2" aria-valuenow="2">
+                <path class="track" d="M0 12 q18 -10 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" />
+                <path class="fill" d="M0 12 q18 -10 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" />
+            </svg>
+        </section>
+
+        <section class="fighter shadow">
+            <h2>Shadow</h2>
+            <svg class="wave" id="shadowWave" viewBox="0 0 215 30" preserveAspectRatio="none" role="meter"
+                aria-label="Shadow's health" aria-valuemin="0" aria-valuemax="2" aria-valuenow="2">
+                <path class="track" d="M0 12 q18 -10 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" />
+                <path class="fill" d="M0 12 q18 -10 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" />
+            </svg>
+        </section>
+
+        <!-- round results -->
+        <p id="roundResult" aria-live="polite">Best of 3. Choose your move.</p>
+
+        <!-- choice buttons -->
+        <button class="shard strike" type="button" data-move="strike">Strike</button>
+        <button class="shard veil" type="button" data-move="veil">Veil</button>
+        <button class="shard slash" type="button" data-move="slash">Slash</button>
+
+        <!-- options buttons -->
+        <button class="shard again" type="button" id="playAgain">Play<br>again</button>
+        <button class="shard info" type="button" popovertarget="info-menu">Info</button>
+
+        <!-- info popup -->
+        <div id="info-menu" popover>
+            <table>
+                <caption>How to win</caption>
+                <tbody>
+                    <tr>
+                        <td>Strike</td>
+                        <td>beats</td>
+                        <td>Veil</td>
+                    </tr>
+                    <tr>
+                        <td>Veil</td>
+                        <td>beats</td>
+                        <td>Slash</td>
+                    </tr>
+                    <tr>
+                        <td>Slash</td>
+                        <td>beats</td>
+                        <td>Strike</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Win 2 rounds to drain Shadow's wave and take the match.</p>
+            <button type="button" popovertarget="info-menu" popovertargetaction="hide">Close</button>
+        </div>
+
+    </main>
+    <script src="mobile.js"></script>
+</body>
+
+</html>

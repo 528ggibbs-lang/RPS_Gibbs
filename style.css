@@ -27,6 +27,11 @@ html {
   background: #000 url("images/Computer\ Background5.gif") top center / cover no-repeat fixed;
 }
 
+.mobile {
+  height: 100%;
+  background: #000 url("images/mobile\ Background.gif") top center / cover no-repeat fixed;
+}
+
 body {
   height: 100%;
   display: grid;
@@ -268,4 +273,10 @@ button:focus-visible {
   [popover]:popover-open {
     opacity: 0;
   }
+}
+
+
+
+@media (max-width: 853px) {
+
 }

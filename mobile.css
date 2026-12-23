@@ -1,0 +1,293 @@
+:root {
+    --navy: #0010b0;
+    --blue: #1e86ff;
+    --cyan: #17e0ff;
+    --green: #00bf63;
+    --dark-green: #004d2a;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #fff;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* --u is one pixel of the 393 x 852 design, so everything scales with the phone */
+.phone {
+    --u: min(100vw / 393, 100vh / 852);
+    --u: min(100vw / 393, 100dvh / 852);
+    position: relative;
+    width: calc(393 * var(--u));
+    height: calc(852 * var(--u));
+    overflow: hidden;
+    background: #fff url("images/mobile%20Background.gif") center / cover no-repeat;
+}
+
+.phone>* {
+    position: absolute;
+    margin: 0;
+}
+
+/* header */
+.banner {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(109 * var(--u));
+    background: linear-gradient(100deg, #0047c9, #0a8cff 70%, #12a8ff);
+}
+
+.banner h1,
+.banner svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.banner text {
+    fill: var(--navy);
+    font-size: 49px;
+    font-weight: 900;
+}
+
+.welcome {
+    position: absolute;
+    top: calc(48 * var(--u));
+    left: calc(175 * var(--u));
+    width: calc(212 * var(--u));
+    margin: 0;
+    color: var(--cyan);
+    font-size: calc(21 * var(--u));
+    line-height: 1.3;
+}
+
+.welcome span {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* names and waves */
+.fighter {
+    left: calc(11 * var(--u));
+    width: calc(215 * var(--u));
+}
+
+.player {
+    top: calc(332 * var(--u));
+    color: var(--navy);
+}
+
+.shadow {
+    top: calc(419 * var(--u));
+    color: var(--dark-green);
+}
+
+.fighter h2 {
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: calc(20 * var(--u));
+    line-height: 1.3;
+}
+
+.wave {
+    display: block;
+    width: 100%;
+    height: calc(30 * var(--u));
+}
+
+.wave path {
+    fill: none;
+    stroke-width: 16;
+}
+
+.player path {
+    stroke: var(--blue);
+}
+
+.shadow path {
+    stroke: var(--green);
+}
+
+.wave .track {
+    opacity: 0.2;
+}
+
+.wave .fill {
+    transition: clip-path 0.7s ease-in-out;
+}
+
+#roundResult {
+    top: calc(482 * var(--u));
+    left: calc(11 * var(--u));
+    width: calc(196 * var(--u));
+    padding: calc(4 * var(--u));
+    background: rgb(255 255 255 / 0.85);
+    color: #000;
+    font-size: calc(11 * var(--u));
+    line-height: 1.35;
+}
+
+/* slanted buttons: cyan shard behind, blue shard on top */
+.shard {
+    isolation: isolate;
+    width: calc(118 * var(--u));
+    height: calc(40 * var(--u));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #000;
+    font: inherit;
+    font-size: calc(17 * var(--u));
+    line-height: 1.1;
+    text-transform: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.shard::before,
+.shard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.shard::before {
+    background: var(--cyan);
+    clip-path: polygon(0 12%, 84% 0, 100% 100%, 18% 92%);
+}
+
+.shard::after {
+    inset: calc(5 * var(--u)) calc(4 * var(--u));
+    background: #2f8fff;
+    clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%);
+}
+
+.shard:hover::after {
+    background: #63adff;
+}
+
+.shard:active {
+    transform: scale(0.95);
+}
+
+.shard:focus-visible {
+    outline: 2px solid var(--navy);
+}
+
+.shard:disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+}
+
+.strike {
+    top: calc(343 * var(--u));
+    left: calc(269 * var(--u));
+}
+
+.veil {
+    top: calc(398 * var(--u));
+    left: calc(269 * var(--u));
+}
+
+.slash {
+    top: calc(453 * var(--u));
+    left: calc(269 * var(--u));
+}
+
+.again {
+    top: calc(535 * var(--u));
+    left: calc(216 * var(--u));
+}
+
+.info {
+    top: calc(585 * var(--u));
+    left: calc(270 * var(--u));
+}
+
+.shard.again {
+    font-size: calc(12 * var(--u));
+}
+
+/* info pop up */
+#info-menu {
+    width: min(300px, 85vw);
+    box-sizing: border-box;
+    padding: 20px;
+    border: 4px solid var(--cyan);
+    background: var(--navy);
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+}
+
+#info-menu::backdrop {
+    background: rgb(0 10 60 / 0.6);
+}
+
+#info-menu table {
+    width: 100%;
+    border-spacing: 0 8px;
+}
+
+#info-menu caption {
+    color: var(--cyan);
+    font-size: 18px;
+}
+
+#info-menu p {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#info-menu button {
+    padding: 8px 20px;
+    border: 0;
+    background: var(--cyan);
+    font: inherit;
+    text-transform: uppercase;
+}
+
+/* fade in, same as the computer version */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in {
+        animation: none;
+    }
+
+    .wave .fill {
+        transition: none;
+    }
+}
+#roundResult {
+  white-space: pre-line;
+}
