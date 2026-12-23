@@ -58,7 +58,7 @@ const moveButtons = document.querySelectorAll("[data-move]");
 function updateWave(id, losses) {
     const wave = document.getElementById(id);
     const hidden = (losses / winsNeeded) * 100;
-    wave.querySelector(".fill").style.clipPath = `inset(-50% ${hidden}% -50% 0)`;
+    wave.querySelector(".fill").style.clipPath = `inset(-50% ${hidden}% -50% 0) view-box`;
     wave.setAttribute("aria-valuenow", winsNeeded - losses);
 }
 

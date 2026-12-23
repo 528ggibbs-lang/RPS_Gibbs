@@ -3,7 +3,7 @@
     --blue: #1e86ff;
     --cyan: #17e0ff;
     --green: #00bf63;
-    --dark-green: #004d2a;
+    --dark-green: #026639;
 }
 
 html,
@@ -30,7 +30,7 @@ body {
     width: calc(393 * var(--u));
     height: calc(852 * var(--u));
     overflow: hidden;
-    background: #fff url("images/mobile%20Background.gif") center / cover no-repeat;
+    background: #fff url("images/Mobile\ Background2.gif") center / cover no-repeat;
 }
 
 .phone>* {
@@ -83,16 +83,21 @@ body {
 .fighter {
     left: calc(11 * var(--u));
     width: calc(215 * var(--u));
+    background-color: rgba(2, 41, 11, 0.4);
+    box-shadow: 0px 4px 40px 0px rgba(0, 0, 0, 0.18);
+    border-radius: 8px;
 }
 
 .player {
     top: calc(332 * var(--u));
     color: var(--navy);
+    text-shadow: 2px 2px 2px rgba(93, 244, 255, 0.5);
 }
 
 .shadow {
     top: calc(419 * var(--u));
     color: var(--dark-green);
+    text-shadow: 2px 2px 2px rgba(37, 223, 93, 0.5);
 }
 
 .fighter h2 {
@@ -123,12 +128,27 @@ body {
     stroke: var(--green);
 }
 
+.shadow .wave path {
+    animation-direction: reverse;
+}
+
 .wave .track {
     opacity: 0.2;
 }
 
 .wave .fill {
+    clip-path: inset(0 0 0 0) view-box;
     transition: clip-path 0.7s ease-in-out;
+}
+
+.wave path {
+    animation: flow 2s linear infinite;
+}
+
+@keyframes flow {
+    to {
+        transform: translateX(-72px);
+    }
 }
 
 #roundResult {
@@ -136,7 +156,7 @@ body {
     left: calc(11 * var(--u));
     width: calc(196 * var(--u));
     padding: calc(4 * var(--u));
-    background: rgb(255 255 255 / 0.85);
+    background: rgba(154, 189, 161, 0.8);
     color: #000;
     font-size: calc(11 * var(--u));
     line-height: 1.35;
@@ -288,6 +308,7 @@ body {
         transition: none;
     }
 }
+
 #roundResult {
-  white-space: pre-line;
+    white-space: pre-line;
 }
