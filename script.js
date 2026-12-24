@@ -152,13 +152,13 @@ function showBanner(text, type) {
     document.getElementById("band").textContent = text;
 
     //stops previous timer
-    clearTimeout(bannerTimer); 
+    clearTimeout(bannerTimer);
     verdict.className = "verdict";
     void verdict.offsetWidth; //animation refresh
     verdict.className = "verdict show " + type;
 
     bannerTimer = setTimeout(() => {
-        verdict.className = "verdict";
+        verdict.classList.remove("show");
     }, 2000);
 
 }

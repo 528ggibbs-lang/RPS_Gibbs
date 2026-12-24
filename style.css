@@ -284,15 +284,24 @@ button:focus-visible {
 .verdict {
   position: fixed;
   inset: 0;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   z-index: 10;
   pointer-events: none; /* clicks pass through to your buttons */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s; /* fade out */
 }
 
 .verdict.show {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  transition: none; /* appear instantly */
+}
+
+.verdict.show .band {
+  animation: slam 0.45s cubic-bezier(.2, 1.4, .4, 1) both;
 }
 
 .band {
@@ -304,7 +313,6 @@ button:focus-visible {
   color: #fff;
   border-block: 6px solid #000;
   transform: rotate(-5deg);
-  animation: slam 0.45s cubic-bezier(.2, 1.4, .4, 1) both;
 }
 
 .verdict.lose .band {
@@ -318,5 +326,5 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .band { animation: none; }
+  .verdict.show .band { animation: none; }
 }
