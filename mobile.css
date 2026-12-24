@@ -16,7 +16,7 @@ body {
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #fff;
+    background: #0a8cff url("images/Mobile\ Background2.gif") center / cover no-repeat;
     font-family: "Montserrat", Arial, sans-serif;
     font-weight: 900;
     text-transform: uppercase;
@@ -29,8 +29,6 @@ body {
     position: relative;
     width: calc(393 * var(--u));
     height: calc(852 * var(--u));
-    overflow: hidden;
-    background: #fff url("images/Mobile\ Background2.gif") center / cover no-repeat;
 }
 
 .phone>* {
@@ -45,6 +43,7 @@ body {
     width: 100%;
     height: calc(109 * var(--u));
     background: linear-gradient(100deg, #0047c9, #0a8cff 70%, #12a8ff);
+    box-shadow: -50vw 0 0 #0047c9, 50vw 0 0 #12a8ff;
 }
 
 .banner h1,
