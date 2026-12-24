@@ -280,3 +280,43 @@ button:focus-visible {
 @media (max-width: 853px) {
 
 }
+/* verdict cut in banner */
+.verdict {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none; /* clicks pass through to your buttons */
+}
+
+.verdict.show {
+  display: flex;
+}
+
+.band {
+  width: 130%;
+  padding: 18px 0;
+  text-align: center;
+  font-size: clamp(54px, 15vw, 120px);
+  background: #e00000;
+  color: #fff;
+  border-block: 6px solid #000;
+  transform: rotate(-5deg);
+  animation: slam 0.45s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+.verdict.lose .band {
+  background: #000;
+  border-color: #e00000;
+}
+/* slam animation */
+@keyframes slam {
+  from { transform: rotate(-5deg) translateX(-30%) scaleY(0); }
+  to   { transform: rotate(-5deg) translateX(0) scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band { animation: none; }
+}

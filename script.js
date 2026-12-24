@@ -105,8 +105,10 @@ playRound = function (playerChoice) {
 
     if (playerWins === winsNeeded) {
         document.getElementById("roundResult").textContent = `${playerName} wins the match!`;
+        showBanner("Shows over!", "win"); //calls verdict banner
     } else if (computerWins === winsNeeded) {
         document.getElementById("roundResult").textContent = "Shadow wins the match!";
+        showBanner("Ambush!", "lose"); //calls verdict banner
     }
 };
 
@@ -140,4 +142,23 @@ function fadeReset() {
 
         element.classList.add('fade-in')
     });
+}
+
+//Show verdict banner with set timer
+let bannerTimer;
+
+function showBanner(text, type) {
+    const verdict = document.getElementById("verdict")
+    document.getElementById("band").textContent = text;
+
+    //stops previous timer
+    clearTimeout(bannerTimer); 
+    verdict.className = "verdict";
+    void verdict.offsetWidth; //animation refresh
+    verdict.className = "verdict show " + type;
+
+    bannerTimer = setTimeout(() => {
+        verdict.className = "verdict";
+    }, 2000);
+
 }
