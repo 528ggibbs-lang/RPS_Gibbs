@@ -254,6 +254,8 @@ body {
     color: #fff;
     text-align: center;
     font-size: 14px;
+    justify-self: center;
+    top: calc(200 * var(--u));
 }
 
 #info-menu::backdrop {
